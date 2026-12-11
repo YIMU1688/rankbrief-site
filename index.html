@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RankBrief — White-Label SEO Audit &amp; Client PDF Chrome Extension</title>
+  <meta name="description" content="Audit any webpage in 1 click, batch-crawl up to 200 sitemap URLs locally, detect broken links &amp; hreflang bugs, and export white-label client SEO PDF reports in 10 seconds." />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <meta property="og:title" content="RankBrief — White-Label SEO Audit Chrome Extension" />
+  <meta property="og:description" content="Local-first Chrome Side Panel SEO auditor with white-label client PDF reports, 200-URL sitemap batch CSV export, broken link checker, and before/after diffs." />
+  <meta property="og:image" content="./preview-audit.png" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --emerald: #10b981;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --hero-bg: radial-gradient(circle at 20% 20%, #0d4a45 0%, #091d22 55%, #070f17 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      background: var(--hero-bg);
+      color: #f8fafc;
+      padding-bottom: 72px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    nav .links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    nav .links a:hover { color: #fff; }
+    .hero { text-align: center; padding: 48px 0 36px; }
+    .pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.12;
+      margin: 0 auto 16px;
+      max-width: 820px;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+    .sub {
+      color: #cbd5e1;
+      font-size: 18px;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #042f2e;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+    .hero-shot {
+      margin-top: 38px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .hero-shot img { width: 100%; display: block; }
+
+    section { padding: 64px 0; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(24px, 3.5vw, 34px);
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 38px;
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+    }
+    .showcase img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .showcase h3 { font-size: 24px; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .showcase p { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+
+    .compare-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .yes { color: #059669; font-weight: 700; }
+    .no { color: #dc2626; font-weight: 600; }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: 0 14px 36px rgba(15, 118, 110, 0.12);
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .price { font-size: 38px; font-weight: 800; margin: 10px 0; letter-spacing: -0.03em; }
+    .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    ul { padding-left: 18px; color: var(--muted); font-size: 14px; flex: 1; }
+    li { margin-bottom: 7px; }
+    .price-cta {
+      width: 100%;
+      text-align: center;
+      margin-top: 16px;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .price-cta.secondary {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .faq-item h4 { margin: 0 0 6px; font-size: 15px; }
+    .faq-item p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      .showcase { grid-template-columns: 1fr; }
+      nav .links a { margin-left: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="./">
+          <img src="./icon.png" alt="RankBrief logo" />
+          <span>RankBrief</span>
+        </a>
+        <div class="links">
+          <a href="#features">Features</a>
+          <a href="#compare">Compare</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <span class="pill">Chrome Manifest V3 · 100% Browser-Local · Zero Account Required</span>
+        <h1>Turn Any Webpage into a White-Label Client SEO Audit PDF in 10 Seconds</h1>
+        <p class="sub">Built for SEO freelancers, Shopify &amp; Webflow agencies, and consultants tired of $168/yr credit traps, CAPTCHA popups, and bloated toolbars.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pricing">Get RankBrief Pro — $29 Lifetime</a>
+          <a class="btn btn-ghost" href="#features">Explore Features</a>
+        </div>
+        <div class="hero-shot">
+          <img src="./preview-audit.png" alt="RankBrief Chrome Side Panel SEO Audit Overview" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="features">
+      <div class="wrap">
+        <h2 class="section-title">Everything You Need to Audit &amp; Pitch Clients Locally</h2>
+        <p class="section-sub">Zero third-party servers, zero credit limits, zero client URLs leaving your Chrome browser.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>20-Point On-Page SEO Engine</h3>
+            <p>Instant 0–100 health score across Title, Meta, Canonical, Robots, H1–H6 hierarchy, JSON-LD Schema, Open Graph, Alt text, and Hreflang tags.</p>
+          </div>
+          <div class="card">
+            <h3>White-Label PDF &amp; HTML Reports</h3>
+            <p>Upload your agency logo, pick your brand accent color, add executive notes, and print crisp vector client PDFs with zero RankBrief watermark.</p>
+          </div>
+          <div class="card">
+            <h3>200-URL Sitemap Batch Auditor</h3>
+            <p>Auto-discover URLs from sitemap.xml (including Sitemap Indexes), audit pages locally in Chrome, and export sortable CSV spreadsheets.</p>
+          </div>
+          <div class="card">
+            <h3>Broken Links &amp; Before/After Diff</h3>
+            <p>Detect 404/5xx errors and 301/302 redirects locally, plus save baseline snapshots to prove "+36 pts fixed" progress inside monthly reports.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 0;">
+      <div class="wrap">
+        <div class="showcase">
+          <div>
+            <h3>Win More Retainers with Client-Ready PDFs</h3>
+            <p>Stop screenshotting cramped browser popups into Google Docs. RankBrief generates a structured, agency-branded executive report ready to email or attach to cold outreach in one click.</p>
+            <ul>
+              <li>Custom agency name, uploaded logo, contact URL &amp; brand accent color</li>
+              <li>Executive summary note tailored to each prospect</li>
+              <li>Built-in Before vs. After issue resolution diff table</li>
+              <li>Works offline — zero cloud uploads of private staging URLs</li>
+            </ul>
+          </div>
+          <img src="./preview-pdf.png" alt="RankBrief White-Label Client SEO PDF Report" />
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" style="padding-top: 16px;">
+      <div class="wrap">
+        <h2 class="section-title">Why Agencies Switch to RankBrief</h2>
+        <p class="section-sub">Honest local software — no forced $168/yr credit bundles or login walls.</p>
+        <div class="compare-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>RankBrief (Free / $29 Pro)</th>
+                <th>Paywalled Legacy Extensions</th>
+                <th>Free Basic Inspectors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>On-Page Technical SEO Audit (20 checks)</td>
+                <td class="yes">Unlimited Free</td>
+                <td>Requires paid credits ($168/yr)</td>
+                <td class="yes">Free</td>
+              </tr>
+              <tr>
+                <td>White-Label Agency PDF Reports (Custom Logo)</td>
+                <td class="yes">Included in Pro ($29 once)</td>
+                <td class="no">Not included</td>
+                <td class="no">Not included</td>
+              </tr>
+              <tr>
+                <td>Local Sitemap Batch Audit (200 URLs → CSV)</td>
+                <td class="yes">Included in Pro</td>
+                <td class="no">No / Credit-limited</td>
+                <td class="no">Single page only</td>
+              </tr>
+              <tr>
+                <td>Before vs. After Snapshot Progress Diff</td>
+                <td class="yes">Included in Pro</td>
+                <td class="no">Not included</td>
+                <td class="no">Not included</td>
+              </tr>
+              <tr>
+                <td>100% Local Processing (No Account / No Ads)</td>
+                <td class="yes">Yes</td>
+                <td class="no">Account &amp; telemetry required</td>
+                <td>Varies</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2 class="section-title">Simple Pricing. No Seat Minimums.</h2>
+        <p class="section-sub">One SEO audit client pays for RankBrief 20× over. Backed by a 14-day money-back guarantee.</p>
+        <div class="pricing">
+          <div class="price-card">
+            <strong>Free Forever</strong>
+            <div class="price">$0 <span>/ forever</span></div>
+            <ul>
+              <li>Unlimited single-page on-page SEO audits</li>
+              <li>Meta, H1–H6, JSON-LD Schema, OG &amp; Hreflang checks</li>
+              <li>Up to 25 broken-link checks &amp; 5-URL batch preview</li>
+              <li>Export PDF / HTML / Markdown (with RankBrief footer)</li>
+              <li>Zero account, zero ads, zero tracking</li>
+            </ul>
+            <a class="btn price-cta secondary" href="#faq">Install via Chrome Web Store (Coming Soon)</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="badge">Early-Bird Offer</span>
+            <strong>Pro Agency Lifetime</strong>
+            <div class="price">$29 <span>one-time (regular $39)</span></div>
+            <ul>
+              <li>Remove RankBrief watermark completely</li>
+              <li>Custom agency logo, brand color &amp; executive note in PDFs</li>
+              <li>Sitemap batch audit up to 200 URLs + CSV export</li>
+              <li>Broken link checker up to 150 links + CSV export</li>
+              <li>Before vs. After Snapshot Diff inside PDF reports</li>
+              <li>Instant Creem License Key (up to 3 Chrome browsers)</li>
+            </ul>
+            <a class="btn price-cta" id="checkout-lifetime" href="#pricing">Buy Lifetime Key — $29</a>
+          </div>
+
+          <div class="price-card">
+            <strong>Pro Monthly</strong>
+            <div class="price">$9 <span>/ month</span></div>
+            <ul>
+              <li>All Pro Agency white-label &amp; batch audit features</li>
+              <li>Cancel anytime, no recurring lock-in</li>
+              <li>Instant Creem License Key activation (up to 3 browsers)</li>
+              <li>No account password needed — just paste your key</li>
+            </ul>
+            <a class="btn price-cta secondary" id="checkout-monthly" href="#pricing">Subscribe Monthly — $9/mo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top: 8px;">
+      <div class="wrap">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq">
+          <div class="faq-item">
+            <h4>How does license activation work?</h4>
+            <p>Immediately after checkout via Creem.io, you receive a unique license key. Paste it into the "Pro Key" tab inside the RankBrief Chrome Side Panel to unlock all Pro features on up to 3 Chrome browsers.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Does RankBrief send my client URLs to any server?</h4>
+            <p>No. Every single on-page audit, broken-link check, sitemap crawl, and PDF report runs 100% locally inside your Chrome browser. Only your Pro license key is verified over HTTPS.</p>
+          </div>
+          <div class="faq-item">
+            <h4>What is your refund policy?</h4>
+            <p>We offer a hassle-free 14-day money-back guarantee on all Pro Lifetime and Pro Monthly purchases. See our <a href="./terms.html">Terms &amp; Refund Policy</a> for details.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Can I audit password-protected staging sites?</h4>
+            <p>Yes! Because RankBrief runs locally inside your own Chrome session, it audits localhost, staging environments, and logged-in previews that cloud crawlers cannot access.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>&copy; 2026 RankBrief. 100% browser-local SEO auditing for Chrome.</span>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
