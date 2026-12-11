@@ -4,12 +4,34 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>RankBrief — White-Label SEO Audit &amp; Client PDF Chrome Extension</title>
-  <meta name="description" content="Audit any webpage in 1 click, batch-crawl up to 200 sitemap URLs locally, detect broken links &amp; hreflang bugs, and export white-label client SEO PDF reports in 10 seconds." />
+  <meta name="description" content="Audit any webpage in 1 click, crawl up to 200 sitemap URLs locally, detect broken links, and export white-label client SEO PDF reports in Chrome." />
+  <link rel="canonical" href="https://getrankbrief.com/" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <meta property="og:title" content="RankBrief — White-Label SEO Audit Chrome Extension" />
   <meta property="og:description" content="Local-first Chrome Side Panel SEO auditor with white-label client PDF reports, 200-URL sitemap batch CSV export, broken link checker, and before/after diffs." />
-  <meta property="og:image" content="./preview-audit.png" />
+  <meta property="og:url" content="https://getrankbrief.com/" />
+  <meta property="og:image" content="https://getrankbrief.com/preview-audit.png" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RankBrief — White-Label SEO Audit Chrome Extension" />
+  <meta name="twitter:description" content="Audit any webpage in 1 click and export agency-branded white-label client SEO PDF reports locally in Chrome." />
+  <meta name="twitter:image" content="https://getrankbrief.com/preview-audit.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "RankBrief",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Chrome",
+      "url": "https://getrankbrief.com/",
+      "description": "Local-first Chrome Side Panel SEO auditor with white-label client PDF reports, 200-URL sitemap batch CSV export, broken link checker, and before/after diffs.",
+      "offers": {
+        "@type": "Offer",
+        "price": "29.00",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
   <style>
     :root {
       --accent: #0f766e;
@@ -121,7 +143,7 @@
       border: 1px solid rgba(255,255,255,0.14);
       box-shadow: 0 24px 60px rgba(0,0,0,0.45);
     }
-    .hero-shot img { width: 100%; display: block; }
+    .hero-shot img { width: 100%; height: auto; display: block; }
 
     section { padding: 64px 0; }
     .section-title {
@@ -164,6 +186,7 @@
     }
     .showcase img {
       width: 100%;
+      height: auto;
       border-radius: 12px;
       border: 1px solid var(--border);
       display: block;
@@ -235,7 +258,7 @@
 
     .faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-    .faq-item h4 { margin: 0 0 6px; font-size: 15px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 15px; }
     .faq-item p { margin: 0; font-size: 14px; color: var(--muted); }
 
     footer {
@@ -265,7 +288,7 @@
     <div class="wrap">
       <nav>
         <a class="brand" href="./">
-          <img src="./icon.png" alt="RankBrief logo" />
+          <img src="./icon.png" alt="RankBrief logo" width="128" height="128" />
           <span>RankBrief</span>
         </a>
         <div class="links">
@@ -286,7 +309,7 @@
           <a class="btn btn-ghost" href="#features">Explore Features</a>
         </div>
         <div class="hero-shot">
-          <img src="./preview-audit.png" alt="RankBrief Chrome Side Panel SEO Audit Overview" />
+          <img src="./preview-audit.png" alt="RankBrief Chrome Side Panel SEO Audit Overview" width="1280" height="800" />
         </div>
       </div>
     </div>
@@ -331,7 +354,7 @@
               <li>Works offline — zero cloud uploads of private staging URLs</li>
             </ul>
           </div>
-          <img src="./preview-pdf.png" alt="RankBrief White-Label Client SEO PDF Report" />
+          <img src="./preview-pdf.png" alt="RankBrief White-Label Client SEO PDF Report" width="1280" height="800" />
         </div>
       </div>
     </section>
@@ -440,19 +463,19 @@
         <h2 class="section-title">Frequently Asked Questions</h2>
         <div class="faq">
           <div class="faq-item">
-            <h4>How does license activation work?</h4>
+            <h3>How does license activation work?</h3>
             <p>Immediately after checkout via Creem.io, you receive a unique license key. Paste it into the "Pro Key" tab inside the RankBrief Chrome Side Panel to unlock all Pro features on up to 3 Chrome browsers.</p>
           </div>
           <div class="faq-item">
-            <h4>Does RankBrief send my client URLs to any server?</h4>
+            <h3>Does RankBrief send my client URLs to any server?</h3>
             <p>No. Every single on-page audit, broken-link check, sitemap crawl, and PDF report runs 100% locally inside your Chrome browser. Only your Pro license key is verified over HTTPS.</p>
           </div>
           <div class="faq-item">
-            <h4>What is your refund policy?</h4>
+            <h3>What is your refund policy?</h3>
             <p>We offer a hassle-free 14-day money-back guarantee on all Pro Lifetime and Pro Monthly purchases. See our <a href="./terms.html">Terms &amp; Refund Policy</a> for details.</p>
           </div>
           <div class="faq-item">
-            <h4>Can I audit password-protected staging sites?</h4>
+            <h3>Can I audit password-protected staging sites?</h3>
             <p>Yes! Because RankBrief runs locally inside your own Chrome session, it audits localhost, staging environments, and logged-in previews that cloud crawlers cannot access.</p>
           </div>
         </div>
