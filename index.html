@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RankBrief — White-Label SEO Audit &amp; Client PDF Chrome Extension</title>
-  <meta name="description" content="Audit any webpage in 1 click, crawl up to 200 sitemap URLs locally, detect broken links, and export white-label client SEO PDF reports in Chrome." />
+  <title>RankBrief — White-Label Before-and-After SEO Report Chrome Extension</title>
+  <meta name="description" content="Show clients what you fixed with branded before-and-after SEO audit PDFs. Up to 20 local Chrome checks, sitemap batch CSV, and broken link scanning." />
   <link rel="canonical" href="https://getrankbrief.com/" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <meta property="og:title" content="RankBrief — White-Label SEO Audit Chrome Extension" />
@@ -255,6 +255,34 @@
       border-color: var(--border);
       color: var(--ink);
     }
+    .price-cta.disabled {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #475569;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .review-banner {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      color: #713f12;
+      font-size: 13.5px;
+      text-align: center;
+    }
+    .sample-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .sample-links .btn {
+      padding: 9px 14px;
+      font-size: 13px;
+    }
 
     .faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
@@ -301,12 +329,13 @@
       </nav>
 
       <div class="hero">
-        <span class="pill">Chrome Manifest V3 · 100% Browser-Local · Zero Account Required</span>
-        <h1>Turn Any Webpage into a White-Label Client SEO Audit PDF in 10 Seconds</h1>
-        <p class="sub">Built for SEO freelancers, Shopify &amp; Webflow agencies, and consultants tired of $168/yr credit traps, CAPTCHA popups, and bloated toolbars.</p>
+        <span class="pill">Chrome Manifest V3 · Local-First · Zero Account Required</span>
+        <h1>Show Clients What You Fixed with a Branded Before-and-After SEO Report</h1>
+        <p class="sub">Built for freelance web designers, Shopify &amp; Webflow consultants, and small agencies delivering site redesigns — audit locally in Chrome and hand off client-ready white-label PDFs.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#pricing">Get RankBrief Pro — $29 Lifetime</a>
-          <a class="btn btn-ghost" href="#features">Explore Features</a>
+          <a class="btn btn-primary" id="cws-install-hero" href="#pricing">Install Free on Chrome (In Review)</a>
+          <a class="btn btn-ghost" href="./samples/rankbrief-sample-pro-whitelabel.pdf" target="_blank" rel="noopener">View Pro White-Label PDF Sample</a>
+          <a class="btn btn-ghost" href="./samples/rankbrief-sample-free.pdf" target="_blank" rel="noopener">View Free PDF Sample</a>
         </div>
         <div class="hero-shot">
           <img src="./preview-audit.png" alt="RankBrief Chrome Side Panel SEO Audit Overview" width="1280" height="800" />
@@ -322,8 +351,8 @@
         <p class="section-sub">Zero third-party servers, zero credit limits, zero client URLs leaving your Chrome browser.</p>
         <div class="grid">
           <div class="card">
-            <h3>20-Point On-Page SEO Engine</h3>
-            <p>Instant 0–100 health score across Title, Meta, Canonical, Robots, H1–H6 hierarchy, JSON-LD Schema, Open Graph, Alt text, and Hreflang tags.</p>
+            <h3>Up to 20 On-Page SEO Checks</h3>
+            <p>Instant 0–100 health score across Title, Meta, Canonical, Robots, H1–H6 hierarchy, JSON-LD Schema, Open Graph, Twitter Card, Alt/dimensions, Hreflang, plus TTFB/FCP when available.</p>
           </div>
           <div class="card">
             <h3>White-Label PDF &amp; HTML Reports</h3>
@@ -331,11 +360,11 @@
           </div>
           <div class="card">
             <h3>200-URL Sitemap Batch Auditor</h3>
-            <p>Auto-discover URLs from sitemap.xml (including Sitemap Indexes), audit pages locally in Chrome, and export sortable CSV spreadsheets.</p>
+            <p>Auto-discover URLs from sitemap.xml (including Sitemap Indexes), fetch &amp; audit up to 200 pages directly from Chrome, and export sortable CSV spreadsheets.</p>
           </div>
           <div class="card">
             <h3>Broken Links &amp; Before/After Diff</h3>
-            <p>Detect 404/5xx errors and 301/302 redirects locally, plus save baseline snapshots to prove "+36 pts fixed" progress inside monthly reports.</p>
+            <p>Check 404/5xx errors and 301/302 redirects directly from your browser, plus save baseline snapshots to prove exact Before-and-After fixes inside client PDFs.</p>
           </div>
         </div>
       </div>
@@ -345,14 +374,18 @@
       <div class="wrap">
         <div class="showcase">
           <div>
-            <h3>Win More Retainers with Client-Ready PDFs</h3>
-            <p>Stop screenshotting cramped browser popups into Google Docs. RankBrief generates a structured, agency-branded executive report ready to email or attach to cold outreach in one click.</p>
+            <h3>Inspect Real PDF Output Before You Install</h3>
+            <p>Compare an exact Free report (with RankBrief footer) against a Pro White-Label redesign handoff report (custom agency logo, accent color, executive note, 404 link table, and Before-and-After +54 pt diff) generated from the same demo page.</p>
             <ul>
               <li>Custom agency name, uploaded logo, contact URL &amp; brand accent color</li>
-              <li>Executive summary note tailored to each prospect</li>
+              <li>Executive summary note tailored to each redesign handoff</li>
               <li>Built-in Before vs. After issue resolution diff table</li>
-              <li>Works offline — zero cloud uploads of private staging URLs</li>
+              <li>Zero cloud crawler servers — audits localhost, staging &amp; logged-in pages directly in Chrome</li>
             </ul>
+            <div class="sample-links">
+              <a class="btn btn-primary" href="./samples/rankbrief-sample-pro-whitelabel.pdf" target="_blank" rel="noopener">Open Pro White-Label PDF Sample</a>
+              <a class="btn" href="./samples/rankbrief-sample-free.pdf" target="_blank" rel="noopener">Open Free PDF Sample</a>
+            </div>
           </div>
           <img src="./preview-pdf.png" alt="RankBrief White-Label Client SEO PDF Report" width="1280" height="800" />
         </div>
@@ -375,7 +408,7 @@
             </thead>
             <tbody>
               <tr>
-                <td>On-Page Technical SEO Audit (20 checks)</td>
+                <td>On-Page Technical SEO Audit (Up to 20 checks)</td>
                 <td class="yes">Unlimited Free</td>
                 <td>Requires paid credits ($168/yr)</td>
                 <td class="yes">Free</td>
@@ -413,19 +446,22 @@
     <section id="pricing">
       <div class="wrap">
         <h2 class="section-title">Simple Pricing. No Seat Minimums.</h2>
-        <p class="section-sub">One SEO audit client pays for RankBrief 20× over. Backed by a 14-day money-back guarantee.</p>
+        <p class="section-sub">Backed by a 14-day money-back guarantee on your initial purchase. License keys activate up to 3 Chrome browser profiles.</p>
+        <div class="review-banner" id="cws-review-banner">
+          <strong>Chrome Web Store Review In Progress:</strong> Direct Pro checkout is temporarily paused until the Free extension is publicly installable on Chrome Web Store, so nobody purchases a key before installing.
+        </div>
         <div class="pricing">
           <div class="price-card">
             <strong>Free Forever</strong>
             <div class="price">$0 <span>/ forever</span></div>
             <ul>
-              <li>Unlimited single-page on-page SEO audits</li>
-              <li>Meta, H1–H6, JSON-LD Schema, OG &amp; Hreflang checks</li>
+              <li>Unlimited single-page on-page SEO audits (up to 20 checks)</li>
+              <li>Meta, H1–H6, JSON-LD Schema, OG, Twitter &amp; Hreflang checks</li>
               <li>Up to 25 broken-link checks &amp; 5-URL batch preview</li>
               <li>Export PDF / HTML / Markdown (with RankBrief footer)</li>
               <li>Zero account, zero ads, zero tracking</li>
             </ul>
-            <a class="btn price-cta secondary" href="#faq">Install via Chrome Web Store (Coming Soon)</a>
+            <a class="btn price-cta disabled" id="cws-install-free" href="#cws-review-banner" aria-disabled="true">Install via Chrome Web Store (In Review)</a>
           </div>
 
           <div class="price-card featured">
@@ -438,9 +474,9 @@
               <li>Sitemap batch audit up to 200 URLs + CSV export</li>
               <li>Broken link checker up to 150 links + CSV export</li>
               <li>Before vs. After Snapshot Diff inside PDF reports</li>
-              <li>Instant Creem License Key (up to 3 Chrome browsers)</li>
+              <li>Creem License Key (up to 3 Chrome profiles · 14-day initial refund)</li>
             </ul>
-            <a class="btn price-cta" id="checkout-lifetime" href="https://www.creem.io/product/prod_17GfHvojbTxjFUGUMIz726" target="_blank" rel="noopener">Buy Lifetime Key — $29</a>
+            <a class="btn price-cta disabled" id="checkout-lifetime" data-checkout-url="https://www.creem.io/product/prod_17GfHvojbTxjFUGUMIz726" href="#cws-review-banner" aria-disabled="true">Checkout Opens on Store Launch — $29</a>
           </div>
 
           <div class="price-card">
@@ -448,11 +484,11 @@
             <div class="price">$9 <span>/ month</span></div>
             <ul>
               <li>All Pro Agency white-label &amp; batch audit features</li>
-              <li>Cancel anytime, no recurring lock-in</li>
-              <li>Instant Creem License Key activation (up to 3 browsers)</li>
+              <li>Auto-renews monthly; cancel anytime via Creem portal</li>
+              <li>Creem License Key (up to 3 Chrome profiles · 14-day initial refund)</li>
               <li>No account password needed — just paste your key</li>
             </ul>
-            <a class="btn price-cta secondary" id="checkout-monthly" href="https://www.creem.io/product/prod_zSCEAY0fx64gyGCyzR8WE" target="_blank" rel="noopener">Subscribe Monthly — $9/mo</a>
+            <a class="btn price-cta disabled" id="checkout-monthly" data-checkout-url="https://www.creem.io/product/prod_zSCEAY0fx64gyGCyzR8WE" href="#cws-review-banner" aria-disabled="true">Checkout Opens on Store Launch — $9/mo</a>
           </div>
         </div>
       </div>
@@ -463,20 +499,20 @@
         <h2 class="section-title">Frequently Asked Questions</h2>
         <div class="faq">
           <div class="faq-item">
-            <h3>How does license activation work?</h3>
-            <p>Immediately after checkout via Creem.io, you receive a unique license key. Paste it into the "Pro Key" tab inside the RankBrief Chrome Side Panel to unlock all Pro features on up to 3 Chrome browsers.</p>
+            <h3>How does license activation &amp; device counting work?</h3>
+            <p>After checkout via Creem.io, paste your unique license key into the "Pro Key" tab inside the Side Panel. Each Chrome browser profile counts as 1 activation (up to 3 total). Once activated, Pro features include a 7-day offline grace window. Need a device reset when switching machines? Use the support link in your Creem receipt email.</p>
           </div>
           <div class="faq-item">
-            <h3>Does RankBrief send my client URLs to any server?</h3>
-            <p>No. Every single on-page audit, broken-link check, sitemap crawl, and PDF report runs 100% locally inside your Chrome browser. Only your Pro license key is verified over HTTPS.</p>
+            <h3>What stays local vs. what uses the network?</h3>
+            <p>On-page DOM audits and PDF generation run 100% locally in Chrome with zero RankBrief cloud servers. Optional Broken Link and Sitemap checks send direct requests from your own browser to target URLs. Pro license activation transmits only your license key and a generic browser platform identifier over HTTPS. See our <a href="./privacy.html">Privacy Policy</a>.</p>
           </div>
           <div class="faq-item">
-            <h3>What is your refund policy?</h3>
-            <p>We offer a hassle-free 14-day money-back guarantee on all Pro Lifetime and Pro Monthly purchases. See our <a href="./terms.html">Terms &amp; Refund Policy</a> for details.</p>
+            <h3>What is your refund &amp; cancellation policy?</h3>
+            <p>Both Pro Lifetime and Pro Monthly include a 14-day money-back guarantee from your initial purchase date. Monthly subscriptions can be canceled anytime via the Creem customer portal link in your order receipt. See our <a href="./terms.html">Terms &amp; Refund Policy</a>.</p>
           </div>
           <div class="faq-item">
             <h3>Can I audit password-protected staging sites?</h3>
-            <p>Yes! Because RankBrief runs locally inside your own Chrome session, it audits localhost, staging environments, and logged-in previews that cloud crawlers cannot access.</p>
+            <p>Yes. Because on-page auditing runs inside your active Chrome session, it inspects localhost, staging environments, and logged-in previews that external cloud crawlers cannot access.</p>
           </div>
         </div>
       </div>
